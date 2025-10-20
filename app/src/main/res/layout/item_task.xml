@@ -1,35 +1,133 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- res/layout/item_task.xml -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="vertical"
-    android:padding="8dp"
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="8dp"
+    android:layout_marginVertical="4dp"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="2dp"
+    app:cardBackgroundColor="@color/surface">
 
     <LinearLayout
-        android:orientation="horizontal"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
-
-        <CheckBox
-            android:id="@+id/taskCheckBox"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"/>
-
-        <TextView
-            android:id="@+id/taskTitle"
-            android:layout_width="0dp"
-            android:layout_weight="1"
-            android:layout_height="wrap_content"
-            android:text="任务标题"
-            android:textSize="16sp"/>
-    </LinearLayout>
-
-    <TextView
-        android:id="@+id/taskDesc"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="任务描述"
-        android:textSize="14sp"
-        android:textColor="#666"/>
-</LinearLayout>
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <!-- 任务类型指示器 -->
+            <View
+                android:id="@+id/typeIndicator"
+                android:layout_width="4dp"
+                android:layout_height="24dp"
+                android:layout_marginEnd="12dp"
+                android:background="@color/brand_blue" />
+
+            <!-- 复选框 -->
+            <com.google.android.material.checkbox.MaterialCheckBox
+                android:id="@+id/taskCheckBox"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:buttonTint="@color/brand_blue"
+                android:layout_marginEnd="12dp" />
+
+            <!-- 任务标题和优先级 -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/taskTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="任务标题"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp"
+                    android:textStyle="normal"
+                    tools:text="完成项目报告" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="4dp">
+
+                    <!-- 任务类型标签 -->
+                    <TextView
+                        android:id="@+id/taskTypeLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/task_type_background"
+                        android:paddingHorizontal="8dp"
+                        android:paddingVertical="2dp"
+                        android:text="工作"
+                        android:textColor="@color/white"
+                        android:textSize="10sp"
+                        android:layout_marginEnd="8dp" />
+
+                    <!-- 优先级标签 -->
+                    <TextView
+                        android:id="@+id/taskPriorityLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/priority_background"
+                        android:paddingHorizontal="8dp"
+                        android:paddingVertical="2dp"
+                        android:text="高"
+                        android:textColor="@color/white"
+                        android:textSize="10sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 编辑和删除按钮 -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginStart="8dp">
+
+                <ImageButton
+                    android:id="@+id/editTaskButton"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:background="@drawable/button_ripple_effect"
+                    android:contentDescription="编辑任务"
+                    android:src="@drawable/ic_edit"
+                    android:tint="@color/brand_blue"
+                    android:layout_marginEnd="4dp" />
+
+                <ImageButton
+                    android:id="@+id/deleteTaskButton"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:background="@drawable/button_ripple_effect"
+                    android:contentDescription="删除任务"
+                    android:src="@drawable/ic_delete"
+                    android:tint="@color/error_red" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- 任务描述 -->
+        <TextView
+            android:id="@+id/taskDesc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginStart="40dp"
+            android:text="任务描述"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp"
+            android:visibility="gone"
+            tools:text="需要完成本季度的项目总结报告，包括数据分析和未来规划"
+            tools:visibility="visible" />
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

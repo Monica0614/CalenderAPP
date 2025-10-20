@@ -1,4 +1,5 @@
 package com.example.calendarapp
+import android.graphics.Color
 import com.example.calendarapp.CalendarAdapter.DayItem
 import android.os.Bundle
 import android.widget.ImageButton
@@ -17,9 +18,9 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton
 
 import kotlinx.coroutines.launch
 import androidx.lifecycle.lifecycleScope
-import androidx.room.Room.databaseBuilder
 import com.example.calendarapp.data.AddTaskDialogFragment
 import com.example.calendarapp.data.AppDatabase
+import com.example.calendarapp.data.DatabaseProvider
 import com.example.calendarapp.data.TaskDao
 import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.appbar.CollapsingToolbarLayout
@@ -29,7 +30,7 @@ import android.view.GestureDetector
 import android.view.MotionEvent
 
 /**
- * MainActivity - 一个简单的月视图日历示例
+ * MainActivity - 支持周视图和月视图切换的日历应用
  *
  *
  */
@@ -52,12 +53,15 @@ class MainActivity : AppCompatActivity() {
     private lateinit var monthTitleText: TextView
     private lateinit var prevMonthButton: ImageButton
     private lateinit var nextMonthButton: ImageButton
+    private lateinit var weekViewButton: Button
+    private lateinit var monthViewButton: Button
 
     private lateinit var addTaskButton: FloatingActionButton
 
     private val eventDays: MutableSet<String> = mutableSetOf()
 
     private var selectedDate: String = "" // 保存点击的日期，例如 "2025-10-18"
+    private var isWeekView: Boolean = false // false表示月视图，true表示周视图
 
     private lateinit var taskDao: TaskDao
     private lateinit var gestureDetector: GestureDetector
@@ -66,15 +70,18 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         // 获取 Room 数据库实例
-        val db = databaseBuilder(
-            applicationContext,
-            AppDatabase::class.java,
-            "calendar_db"
-        ).build()
+        val db = DatabaseProvider.getDatabase(this)
         taskDao = db.taskDao()
 
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
+        
+        // 设置默认选中的日期为当前日期
+        val todayCalendar = Calendar.getInstance()
+        selectedDate = String.format("%04d-%02d-%02d",
+            todayCalendar.get(Calendar.YEAR),
+            todayCalendar.get(Calendar.MONTH) + 1,
+            todayCalendar.get(Calendar.DAY_OF_MONTH))
 
         // Edge-to-Edge 适配
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
@@ -89,23 +96,53 @@ class MainActivity : AppCompatActivity() {
         monthTitleText = findViewById(R.id.monthTitleText)
         prevMonthButton = findViewById(R.id.prevMonthButton)
         nextMonthButton = findViewById(R.id.nextMonthButton)
+        weekViewButton = findViewById(R.id.weekViewButton)
+        monthViewButton = findViewById(R.id.monthViewButton)
 
-        // 初始化月份标题
-        val currentMonthText = getCurrentMonthText()
-        monthTitleText.text = currentMonthText
+        // 初始化标题
+        val currentPeriodText = getCurrentPeriodText()
+        monthTitleText.text = currentPeriodText
         
-        // 设置月份切换按钮点击事件
+        // 设置视图切换按钮点击事件
+        weekViewButton.setOnClickListener {
+            if (!isWeekView) {
+                isWeekView = true
+                updateViewButtons()
+                updateCalendar()
+            }
+        }
+        
+        monthViewButton.setOnClickListener {
+            if (isWeekView) {
+                isWeekView = false
+                updateViewButtons()
+                updateCalendar()
+            }
+        }
+        
+        // 设置月份/周切换按钮点击事件
         prevMonthButton.setOnClickListener {
-            calendar.add(Calendar.MONTH, -1)
+            if (isWeekView) {
+                calendar.add(Calendar.WEEK_OF_YEAR, -1)
+            } else {
+                calendar.add(Calendar.MONTH, -1)
+            }
             updateCalendar()
         }
         
         nextMonthButton.setOnClickListener {
-            calendar.add(Calendar.MONTH, 1)
+            if (isWeekView) {
+                calendar.add(Calendar.WEEK_OF_YEAR, 1)
+            } else {
+                calendar.add(Calendar.MONTH, 1)
+            }
             updateCalendar()
         }
         
-        // 设置手势检测器，用于左右滑动切换月份
+        // 初始化视图按钮状态
+        updateViewButtons()
+        
+        // 设置手势检测器，用于左右滑动切换月份/周
         gestureDetector = GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
             private val SWIPE_THRESHOLD = 100
             private val SWIPE_VELOCITY_THRESHOLD = 100
@@ -114,12 +151,20 @@ class MainActivity : AppCompatActivity() {
                 val diffX = e2.x - (e1?.x ?: 0f)
                 if (Math.abs(diffX) > SWIPE_THRESHOLD && Math.abs(velocityX) > SWIPE_VELOCITY_THRESHOLD) {
                     if (diffX > 0) {
-                        // 向右滑动，切换到上个月
-                        calendar.add(Calendar.MONTH, -1)
+                        // 向右滑动，切换到上一个周期
+                        if (isWeekView) {
+                            calendar.add(Calendar.WEEK_OF_YEAR, -1)
+                        } else {
+                            calendar.add(Calendar.MONTH, -1)
+                        }
                         updateCalendar()
                     } else {
-                        // 向左滑动，切换到下个月
-                        calendar.add(Calendar.MONTH, 1)
+                        // 向左滑动，切换到下一个周期
+                        if (isWeekView) {
+                            calendar.add(Calendar.WEEK_OF_YEAR, 1)
+                        } else {
+                            calendar.add(Calendar.MONTH, 1)
+                        }
                         updateCalendar()
                     }
                     return true
@@ -140,13 +185,60 @@ class MainActivity : AppCompatActivity() {
         taskAdapter = TaskAdapter()
         taskRecyclerView.adapter = taskAdapter
         
+        // 设置任务日期文本并加载当前日期的任务
+        val month = todayCalendar.get(Calendar.MONTH) + 1
+        val day = todayCalendar.get(Calendar.DAY_OF_MONTH)
+        taskDateText.text = "${month}月${day}日任务"
+        
+        // 加载当前日期的任务
+        lifecycleScope.launch {
+            val tasks = taskDao.getTasksByDate(selectedDate)
+            taskAdapter.updateData(tasks)
+        }
+        
         // 设置任务状态变更回调
         taskAdapter.setOnTaskCheckedChangeListener { task, isChecked ->
             lifecycleScope.launch {
                 withContext(Dispatchers.IO) {
                     taskDao.updateTask(task)
                 }
+                // 重新加载任务列表以更新UI
+                val tasks = taskDao.getTasksByDate(selectedDate)
+                taskAdapter.updateData(tasks)
             }
+        }
+
+        // 设置任务编辑回调
+        taskAdapter.setOnTaskEditClickListener { task ->
+            val dialog = com.example.calendarapp.data.EditTaskDialogFragment.newInstance(task) { editedTask ->
+                lifecycleScope.launch {
+                    withContext(Dispatchers.IO) {
+                        taskDao.updateTask(editedTask)
+                    }
+                    val tasks = taskDao.getTasksByDate(selectedDate)
+                    taskAdapter.updateData(tasks)
+                }
+            }
+            dialog.show(supportFragmentManager, "EditTaskDialog")
+        }
+
+        // 设置任务删除回调
+        taskAdapter.setOnTaskDeleteClickListener { task ->
+            val dialog = com.example.calendarapp.data.DeleteConfirmDialogFragment.newInstance(task) { taskToDelete ->
+                lifecycleScope.launch {
+                    withContext(Dispatchers.IO) {
+                        taskDao.deleteTask(taskToDelete)
+                    }
+                    val tasks = taskDao.getTasksByDate(selectedDate)
+                    taskAdapter.updateData(tasks)
+                    
+                    // 更新日历上的事件标记
+                    val year = calendar.get(Calendar.YEAR)
+                    val month = calendar.get(Calendar.MONTH) + 1
+                    loadEventDaysForMonth(year, month)
+                }
+            }
+            dialog.show(supportFragmentManager, "DeleteConfirmDialog")
         }
 
         // 添加任务按钮逻辑
@@ -174,35 +266,80 @@ class MainActivity : AppCompatActivity() {
     }
 
     /**
-     * 获取当前显示的年月，例如 "2025年10月"
+     * 更新视图按钮状态
      */
-    private fun getCurrentMonthText(): String {
+    private fun updateViewButtons() {
+        if (isWeekView) {
+            weekViewButton.setTextColor(Color.parseColor("#FFFFFF"))
+            weekViewButton.setBackgroundResource(R.drawable.rounded_button)
+            monthViewButton.setTextColor(Color.parseColor("#666666"))
+            monthViewButton.setBackgroundColor(Color.TRANSPARENT)
+        } else {
+            weekViewButton.setTextColor(Color.parseColor("#666666"))
+            weekViewButton.setBackgroundColor(Color.TRANSPARENT)
+            monthViewButton.setTextColor(Color.parseColor("#FFFFFF"))
+            monthViewButton.setBackgroundResource(R.drawable.rounded_button)
+        }
+    }
+
+    /**
+     * 获取当前显示的年月或周范围文本
+     */
+    private fun getCurrentPeriodText(): String {
         val year = calendar.get(Calendar.YEAR)
         val month = calendar.get(Calendar.MONTH) + 1
-        return "${year}年${month}月"
+        
+        return if (isWeekView) {
+            // 获取当前周的第一天和最后一天
+            val firstDayOfWeek = calendar.clone() as Calendar
+            firstDayOfWeek.set(Calendar.DAY_OF_WEEK, Calendar.MONDAY)
+            
+            val lastDayOfWeek = calendar.clone() as Calendar
+            lastDayOfWeek.set(Calendar.DAY_OF_WEEK, Calendar.SUNDAY)
+            
+            // 如果跨月，显示为 "月日-月日"
+            if (firstDayOfWeek.get(Calendar.MONTH) + 1 != lastDayOfWeek.get(Calendar.MONTH) + 1) {
+                "${firstDayOfWeek.get(Calendar.MONTH) + 1}月${firstDayOfWeek.get(Calendar.DAY_OF_MONTH)}日-${lastDayOfWeek.get(Calendar.MONTH) + 1}月${lastDayOfWeek.get(Calendar.DAY_OF_MONTH)}日"
+            } else {
+                // 同一月内，显示为 "月日-月日"
+                "${month}月${firstDayOfWeek.get(Calendar.DAY_OF_MONTH)}日-${lastDayOfWeek.get(Calendar.DAY_OF_MONTH)}日"
+            }
+        } else {
+            // 月视图显示为 "年月"
+            "${year}年${month}月"
+        }
     }
 
 
     /**
      * updateCalendar()
      *
-     * 刷新 UI：生成当前 calendar 指定月份的天数数据、更新标题（年月），
-     * 并创建 / 更新 adapter（其中设置了点击事件回调，示例里弹出 Toast）。
+     * 刷新 UI：根据当前视图类型（周视图或月视图）生成相应的天数数据、更新标题，
+     * 并创建 / 更新 adapter。
      */
     private fun updateCalendar() {
-        // 生成当前 calendar 指定月份的 days 数据（包含占位 0）
-        val days = generateMonthDays(calendar)
+        // 更新标题栏文本
+        monthTitleText.text = getCurrentPeriodText()
+        
+        // 根据视图类型生成数据
+        val days = if (isWeekView) {
+            generateWeekDays(calendar)
+        } else {
+            generateMonthDays(calendar)
+        }
 
-        // 更新标题栏文本（注意 Calendar.MONTH 从 0 开始，所以显示时要 +1）
         val year = calendar.get(Calendar.YEAR)
         val month = calendar.get(Calendar.MONTH) + 1
-        val currentMonthText = "${year}年${month}月"
-        monthTitleText.text = currentMonthText
         
         // 先加载 eventDays
         lifecycleScope.launch {
-            loadEventDaysForMonth(year, month)
+            if (isWeekView) {
+                loadEventDaysForWeek(year, month)
+            } else {
+                loadEventDaysForMonth(year, month)
+            }
         }
+        
         adapter = CalendarAdapter(
             days,
             calendar,
@@ -211,7 +348,7 @@ class MainActivity : AppCompatActivity() {
                     selectedDate = "$year-$month-$day"
                     taskDateText.text = "${month}月${day}日任务"
 
-                    // TODO: 从数据库读取该日期任务并刷新 Adapter
+                    // 从数据库读取该日期任务并刷新 Adapter
                     lifecycleScope.launch {
                         val tasks = taskDao.getTasksByDate(selectedDate)
                         taskAdapter.updateData(tasks)
@@ -228,16 +365,24 @@ class MainActivity : AppCompatActivity() {
             onSwipeListener = { isLeftSwipe ->
                 // 处理滑动事件
                 if (isLeftSwipe) {
-                    // 向左滑动，切换到下个月
-                    calendar.add(Calendar.MONTH, 1)
+                    // 向左滑动，切换到下一个周期
+                    if (isWeekView) {
+                        calendar.add(Calendar.WEEK_OF_YEAR, 1)
+                    } else {
+                        calendar.add(Calendar.MONTH, 1)
+                    }
                 } else {
-                    // 向右滑动，切换到上个月
-                    calendar.add(Calendar.MONTH, -1)
+                    // 向右滑动，切换到上一个周期
+                    if (isWeekView) {
+                        calendar.add(Calendar.WEEK_OF_YEAR, -1)
+                    } else {
+                        calendar.add(Calendar.MONTH, -1)
+                    }
                 }
                 updateCalendar()
-            }
+            },
+            isWeekView = isWeekView
         )
-
 
         // 把 adapter 设置给 RecyclerView
         recyclerView.adapter = adapter
@@ -253,7 +398,48 @@ class MainActivity : AppCompatActivity() {
     }
 
     /**
-     * generateMonthDays(src: Calendar): List<Int>
+     * generateWeekDays(src: Calendar): List<DayItem>
+     *
+     * 返回一个整数列表，表示当前周的7天日期。
+     * 规则：
+     *  - 从周一开始，到周日结束
+     *  - 如果日期不属于当前月份，isCurrentMonth设为false
+     *
+     * 例如：如果当前是2025年10月第3周，结果可能类似：
+     * [DayItem(13, true), DayItem(14, true), ..., DayItem(19, true)]
+     */
+    private fun generateWeekDays(src: Calendar): List<DayItem> {
+        val list = mutableListOf<DayItem>()
+        // clone 出一个临时 Calendar，避免直接修改传入的 src
+        val tmp = src.clone() as Calendar
+        
+        // 获取当前月份，用于判断日期是否属于当前月
+        val currentMonth = tmp.get(Calendar.MONTH)
+        val currentYear = tmp.get(Calendar.YEAR)
+        
+        // 设置为本周的第一天（周一）
+        tmp.set(Calendar.DAY_OF_WEEK, Calendar.MONDAY)
+        
+        // 生成一周的日期（7天）
+        for (i in 0..6) {
+            val day = tmp.get(Calendar.DAY_OF_MONTH)
+            val month = tmp.get(Calendar.MONTH)
+            val year = tmp.get(Calendar.YEAR)
+            
+            // 判断是否属于当前月份
+            val isCurrentMonth = (year == currentYear && month == currentMonth)
+            
+            list.add(DayItem(day, isCurrentMonth))
+            
+            // 移到下一天
+            tmp.add(Calendar.DAY_OF_MONTH, 1)
+        }
+        
+        return list
+    }
+
+    /**
+     * generateMonthDays(src: Calendar): List<DayItem>
      *
      * 返回一个整数列表，长度为该月在日历网格中占据的格子数（包括前置/后置占位）。
      * 规则：
@@ -303,6 +489,76 @@ class MainActivity : AppCompatActivity() {
 
         return list
     }
+    private fun loadEventDaysForWeek(year: Int, month: Int) {
+        lifecycleScope.launch {
+            // 获取当前周的第一天（周一）和最后一天（周日）
+            val firstDayOfWeek = calendar.clone() as Calendar
+            firstDayOfWeek.set(Calendar.DAY_OF_WEEK, Calendar.MONDAY)
+            
+            val lastDayOfWeek = calendar.clone() as Calendar
+            lastDayOfWeek.set(Calendar.DAY_OF_WEEK, Calendar.SUNDAY)
+            
+            // 格式化日期字符串
+            val startYear = firstDayOfWeek.get(Calendar.YEAR)
+            val startMonth = firstDayOfWeek.get(Calendar.MONTH) + 1
+            val startDay = firstDayOfWeek.get(Calendar.DAY_OF_MONTH)
+            val startDate = String.format("%04d-%02d-%02d", startYear, startMonth, startDay)
+            
+            val endYear = lastDayOfWeek.get(Calendar.YEAR)
+            val endMonth = lastDayOfWeek.get(Calendar.MONTH) + 1
+            val endDay = lastDayOfWeek.get(Calendar.DAY_OF_MONTH)
+            val endDate = String.format("%04d-%02d-%02d", endYear, endMonth, endDay)
+
+            // 查询数据库中该周范围的任务
+            val tasksThisWeek = taskDao.getTasksBetween(startDate, endDate)
+            eventDays.clear()
+            tasksThisWeek.forEach { task ->
+                eventDays.add(task.date)
+            }
+
+            // 将字符串日期转换为整数日期集合
+            val eventDaysInt = eventDays.mapNotNull {
+                try {
+                    it.split("-")[2].toInt()
+                } catch (e: Exception) {
+                    null
+                }
+            }.toSet()
+            
+            // 更新适配器的事件日期
+            adapter = CalendarAdapter(
+                generateWeekDays(calendar),
+                calendar,
+                onDayClick = { day ->
+                    if (day > 0) {
+                        selectedDate = "$year-$month-$day"
+                        taskDateText.text = "${month}月${day}日任务"
+
+                        // 从数据库读取该日期任务并刷新 Adapter
+                        lifecycleScope.launch {
+                            val tasks = taskDao.getTasksByDate(selectedDate)
+                            taskAdapter.updateData(tasks)
+                        }
+                    }
+                },
+                eventDays = eventDaysInt,
+                onSwipeListener = { isLeftSwipe ->
+                    // 处理滑动事件
+                    if (isLeftSwipe) {
+                        // 向左滑动，切换到下一周
+                        calendar.add(Calendar.WEEK_OF_YEAR, 1)
+                    } else {
+                        // 向右滑动，切换到上一周
+                        calendar.add(Calendar.WEEK_OF_YEAR, -1)
+                    }
+                    updateCalendar()
+                },
+                isWeekView = true
+            )
+            recyclerView.adapter = adapter
+        }
+    }
+
     private fun loadEventDaysForMonth(year: Int, month: Int) {
         lifecycleScope.launch {
             // 获取该月 1 日和最后一天的日期
@@ -356,7 +612,8 @@ class MainActivity : AppCompatActivity() {
                         calendar.add(Calendar.MONTH, -1)
                     }
                     updateCalendar()
-                }
+                },
+                isWeekView = false
             )
             recyclerView.adapter = adapter
         }

@@ -6,7 +6,7 @@ import androidx.room.TypeConverters
 import com.example.calendarapp.Task
 import com.example.calendarapp.utils.Converters
 
-@Database(entities = [Task::class], version = 1,exportSchema = false)
+@Database(entities = [Task::class], version = 2, exportSchema = false)
 @TypeConverters(Converters::class)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun taskDao(): TaskDao

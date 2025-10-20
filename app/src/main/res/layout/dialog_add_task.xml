@@ -1,74 +1,145 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-android:orientation="vertical"
-android:padding="16dp"
-android:layout_width="match_parent"
-android:layout_height="wrap_content">
-
-<!-- 标题输入框 -->
-<TextView
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:text="事务标题"
-    android:textSize="14sp"
-    android:textColor="#333"
-    android:layout_marginBottom="4dp"/>
+    android:background="@drawable/dialog_background"
+    android:padding="24dp">
 
-<EditText
-    android:id="@+id/titleEditText"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:hint="请输入标题"
-    android:inputType="textPersonName"
-    android:background="@drawable/edittext_background"
-    android:padding="8dp"/>
-
-<!-- 描述输入框 -->
-<TextView
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:text="事务描述 (可选)"
-    android:textSize="14sp"
-    android:textColor="#333"
-    android:layout_marginTop="12dp"
-    android:layout_marginBottom="4dp"/>
-
-<EditText
-    android:id="@+id/descEditText"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:hint="请输入描述"
-    android:inputType="textMultiLine"
-    android:minLines="2"
-    android:background="@drawable/edittext_background"
-    android:padding="8dp"/>
-
-<!-- 任务类型选择 Spinner -->
-<TextView
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:text="任务类型"
-    android:textSize="14sp"
-    android:textColor="#333"
-    android:layout_marginTop="12dp"
-    android:layout_marginBottom="4dp"/>
-
-<Spinner
-    android:id="@+id/typeSpinner"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:background="@drawable/spinner_background"
-    android:padding="8dp"/>
-    <Button
-        android:id="@+id/saveButton"
+    <!-- 对话框标题 -->
+    <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="保存"/>
+        android:text="添加新任务"
+        android:textSize="20sp"
+        android:textColor="@color/text_primary"
+        android:textStyle="bold"
+        android:layout_marginBottom="24dp"
+        android:gravity="center"/>
 
-    <Button
-        android:id="@+id/cancelButton"
+    <!-- 标题输入框 -->
+    <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="取消"/>
+        android:layout_marginBottom="16dp"
+        app:boxStrokeColor="@color/brand_blue"
+        app:hintTextColor="@color/brand_blue"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
 
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/titleEditText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="任务标题"
+            android:inputType="textPersonName"
+            android:textColor="@color/text_primary"
+            android:textSize="16sp"/>
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- 描述输入框 -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        app:boxStrokeColor="@color/brand_blue"
+        app:hintTextColor="@color/brand_blue"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/descEditText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="任务描述 (可选)"
+            android:inputType="textMultiLine"
+            android:minLines="3"
+            android:gravity="top"
+            android:textColor="@color/text_primary"
+            android:textSize="16sp"/>
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- 任务类型和优先级选择 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="24dp"
+        android:weightSum="2">
+
+        <!-- 任务类型选择 -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="8dp"
+            app:boxStrokeColor="@color/brand_blue"
+            app:hintTextColor="@color/brand_blue"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+
+            <AutoCompleteTextView
+                android:id="@+id/typeSpinner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="任务类型"
+                android:inputType="none"
+                android:focusable="false"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- 优先级选择 -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            app:boxStrokeColor="@color/brand_blue"
+            app:hintTextColor="@color/brand_blue"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+
+            <AutoCompleteTextView
+                android:id="@+id/prioritySpinner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="优先级"
+                android:inputType="none"
+                android:focusable="false"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp"/>
+        </com.google.android.material.textfield.TextInputLayout>
+    </LinearLayout>
+
+    <!-- 按钮区域 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:weightSum="2">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/cancelButton"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="8dp"
+            android:text="取消"
+            android:textSize="16sp"
+            android:textColor="@color/brand_blue"
+            app:backgroundTint="@color/white"
+            app:cornerRadius="8dp"
+            app:strokeColor="@color/brand_blue"
+            app:strokeWidth="1dp"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/saveButton"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:text="保存"
+            android:textSize="16sp"
+            android:textColor="@color/white"
+            app:backgroundTint="@color/brand_blue"
+            app:cornerRadius="8dp"/>
+    </LinearLayout>
 </LinearLayout>

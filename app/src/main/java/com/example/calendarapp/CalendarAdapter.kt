@@ -25,17 +25,19 @@ import android.content.Context
  * RecyclerView 的适配器（Adapter），负责将日期数据 days 显示到每个格子中。
  *
  * 主要功能：
- *  - 根据传入的月份 days 列表（含占位 0）生成对应的日期格子。
- *  - 为“今天”添加高亮背景。
+ *  - 根据传入的 days 列表生成对应的日期格子。
+ *  - 为"今天"添加高亮背景。
  *  - 支持点击事件（点击日期时调用回调 onDayClick）。
+ *  - 支持周视图和月视图切换。
  */
 class CalendarAdapter(
-    private val days: List<DayItem> ,// 一个月的所有日期（包含 0 占位）
-    private val currentCalendar: Calendar,      // 当前显示的月份，用于判断是否为今天
+    private val days: List<DayItem> ,// 日期列表（月视图包含占位，周视图只有7天）
+    private val currentCalendar: Calendar,      // 当前显示的月份/周，用于判断是否为今天
     private val onDayClick: (Int) -> Unit,      // 点击事件回调函数，参数是日期（1..31）onDayClick 是一个 函数，这个函数 接受一个 Int 参数（日期数字），并且 不返回任何值（Unit）。
     private var selectedPosition: Int = -1 ,// 当前选中格子
     private val eventDays: Set<Int> = emptySet(),  //  有事件的日期集合
-    private val onSwipeListener: ((Boolean) -> Unit)? = null  // 滑动事件回调，true表示向左滑动（下个月），false表示向右滑动（上个月）
+    private val onSwipeListener: ((Boolean) -> Unit)? = null,  // 滑动事件回调，true表示向左滑动，false表示向右滑动
+    private val isWeekView: Boolean = false  // 是否为周视图，默认为false（月视图）
 ) : RecyclerView.Adapter<CalendarAdapter.DayViewHolder>() {
 
     data class DayItem(
@@ -119,7 +121,15 @@ class CalendarAdapter(
         val screenWidth = metrics.widthPixels       // 屏幕总宽度（像素）
         val cellWidth = screenWidth / 7             // 每列宽度 = 总宽度 / 7
         view.layoutParams.width = cellWidth         // 设置格子宽度
-        view.layoutParams.height = cellWidth * 4 / 3 // 高度略高于宽度，使显示更美观（比例 4:3）
+        
+        // 根据视图类型设置高度
+        if (isWeekView) {
+            // 周视图使用更大的高度，使显示更美观
+            view.layoutParams.height = cellWidth * 3 / 2
+        } else {
+            // 月视图使用较小的高度，以显示更多行
+            view.layoutParams.height = cellWidth * 4 / 3 // 高度略高于宽度，使显示更美观（比例 4:3）
+        }
 
         return DayViewHolder(view, parent.context, onSwipeListener)
     }
