@@ -1,0 +1,38 @@
+<!-- res/values/themes.xml -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- 商业风主题 -->
+    <style name="Theme.CalendarAPP" parent="Theme.Material3.Light.NoActionBar">
+
+        <!-- 主品牌色（科技蓝） -->
+        <item name="colorPrimary">#1E88E5</item> <!-- 主色：蓝色，用于标题/按钮 -->
+        <item name="colorPrimaryContainer">#FFFFFF</item> <!-- 主色容器：白色背景 -->
+        <item name="colorOnPrimary">#FFFFFF</item> <!-- 主色上的文字颜色 -->
+
+        <!-- 次要色（高亮或选中态） -->
+        <item name="colorSecondary">#00ACC1</item> <!-- 青蓝色 -->
+        <item name="colorSecondaryContainer">#E0F7FA</item>
+        <item name="colorOnSecondary">#004D40</item>
+
+        <!-- 背景和表面 -->
+        <item name="android:windowBackground">#F9FAFB</item> <!-- 柔和浅灰背景 -->
+        <item name="colorSurface">#FFFFFF</item>
+        <item name="colorOnSurface">#2C2C2C</item> <!-- 主要文字：深灰 -->
+
+
+
+        <!-- 圆角与阴影（Material3自动支持） -->
+        <item name="android:radius">12dp</item>
+
+        <!-- 状态栏/导航栏 -->
+        <item name="android:statusBarColor">#1E88E5</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
+        <item name="android:windowLightStatusBar">true</item>
+
+
+
+
+
+    </style>
+</resources>
+

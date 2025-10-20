@@ -1,0 +1,53 @@
+<!-- res/layout/item_day.xml -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="4dp">
+
+    <!--  外层容器：我们对它做缩放和触摸动画 -->
+    <FrameLayout
+        android:id="@+id/dayContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/background"
+    android:clickable="true"
+    android:focusable="true">
+
+    <!-- 日期文字 -->
+    <TextView
+        android:id="@+id/dayText"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:textColor="?attr/colorOnSurface"
+        android:textSize="16sp"
+        android:padding="8dp" />
+
+
+        <!-- 小圆点（事件标记） -->
+        <View
+            android:id="@+id/eventDot"
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:layout_gravity="end|top"
+            android:layout_marginTop="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/dot_shape"
+            android:visibility="gone" />
+
+
+
+        <!--  边框动画层（默认隐藏） -->
+
+        <com.example.calendarapp.BorderProgressView
+            android:id="@+id/borderAnimView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+
+
+
+
+    </FrameLayout>
+
+    </FrameLayout>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- res/drawable/day_item_bg.xml -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 按下时显示稍微浅一点的背景 -->
+<!--    <item android:state_pressed="true">-->
+<!--        <shape android:shape="rectangle">-->
+<!--            <solid android:color="?attr/colorPrimaryContainer"/>-->
+<!--            <corners android:radius="10dp"/>-->
+<!--        </shape>-->
+<!--    </item>-->
+
+<!--    &lt;!&ndash; 默认状态 &ndash;&gt;-->
+<!--    <item>-->
+<!--        <shape android:shape="rectangle">-->
+<!--            <solid android:color="?attr/colorPrimaryContainer"/>   &lt;!&ndash; 常规白背景（或主题背景） &ndash;&gt;-->
+
+<!--        </shape>-->
+<!--    </item>-->
+</selector>

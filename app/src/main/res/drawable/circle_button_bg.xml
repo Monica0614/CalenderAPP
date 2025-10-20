@@ -1,0 +1,16 @@
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 按下时更深 -->
+    <item android:state_pressed="true">
+        <shape android:shape="oval">
+            <solid android:color="#DDDDDD"/>
+        </shape>
+    </item>
+    <!-- 默认状态 -->
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="#F0F0F0"/>
+            <size android:width="40dp" android:height="40dp"/>
+            <corners android:radius="20dp"/>
+        </shape>
+    </item>
+</selector>

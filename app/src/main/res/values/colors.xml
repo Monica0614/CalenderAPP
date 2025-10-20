@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 基础色 -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="gray_light">#F9FAFB</color>
+    <color name="gray_medium">#999999</color>
+    <color name="gray_dark">#222222</color>
+    <color name="today_bg">#fbe2a6</color>
+    <color name="weekend_bg">#E8F5E9</color>
+
+    <!-- 品牌色 / 主色 -->
+    <color name="brand_blue">#1E88E5</color>
+    <color name="brand_blue_light">#BBDEFB</color>
+    <color name="brand_blue_dark">#1565C0</color>
+
+    <!-- 次要色 / 高亮色 -->
+    <color name="accent_cyan">#00ACC1</color>
+    <color name="accent_cyan_light">#E0F7FA</color>
+    <color name="accent_cyan_dark">#007C91</color>
+
+    <!-- 文本颜色 -->
+    <color name="text_primary">#2C2C2C</color>
+    <color name="text_secondary">#666666</color>
+    <color name="text_disabled">#AAAAAA</color>
+    <color name="text_inverse">#FFFFFF</color>
+
+    <!-- 背景 / 表面色 -->
+    <color name="background">#F9FAFB</color>
+    <color name="surface">#FFFFFF</color>
+
+    <!-- 状态提示色 -->
+    <color name="success">#4CAF50</color>
+    <color name="warning">#FFC107</color>
+    <color name="error">#F44336</color>
+    <color name="info">#2196F3</color>
+
+    <!-- 边框 / 分割线 -->
+    <color name="divider">#DDDDDD</color>
+
+</resources>

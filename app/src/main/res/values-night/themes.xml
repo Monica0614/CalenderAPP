@@ -1,0 +1,8 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.CalendarAPP" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">#FFB74D</item>
+        <item name="colorPrimaryContainer">#4E342E</item>
+        <item name="colorOnSurface">#FFFFFF</item>
+        <item name="android:windowBackground">#121212</item>
+    </style>
+</resources>
