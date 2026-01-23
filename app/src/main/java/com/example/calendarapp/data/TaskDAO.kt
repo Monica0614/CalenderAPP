@@ -21,4 +21,10 @@ interface TaskDao {
 
     @Query("SELECT * FROM tasks WHERE date BETWEEN :startDate AND :endDate")
     suspend fun getTasksBetween(startDate: String, endDate: String): List<Task>
+    
+    @Query("SELECT * FROM tasks WHERE hasReminder = 1")
+    suspend fun getAllTasksWithReminder(): List<Task>
+    
+    @Query("SELECT * FROM tasks")
+    suspend fun getAllTasks(): List<Task>
 }

@@ -18,6 +18,8 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import java.util.*
 import android.content.Context
+import androidx.core.content.ContextCompat
+import com.example.calendarapp.utils.LunarCalendar
 
 /**
  * CalendarAdapter
@@ -37,7 +39,8 @@ class CalendarAdapter(
     private var selectedPosition: Int = -1 ,// 当前选中格子
     private val eventDays: Set<Int> = emptySet(),  //  有事件的日期集合
     private val onSwipeListener: ((Boolean) -> Unit)? = null,  // 滑动事件回调，true表示向左滑动，false表示向右滑动
-    private val isWeekView: Boolean = false  // 是否为周视图，默认为false（月视图）
+    private val isWeekView: Boolean = false,  // 是否为周视图，默认为false（月视图）
+    private val holidayWorkingDays: Map<String, Boolean> = emptyMap() // 节假日和调休日信息，key为完整日期字符串（YYYY-MM-DD），value为是否为工作日（true表示调休日，false表示节假日）
 ) : RecyclerView.Adapter<CalendarAdapter.DayViewHolder>() {
 
     data class DayItem(
@@ -67,7 +70,9 @@ class CalendarAdapter(
     @SuppressLint("ClickableViewAccessibility")
     class DayViewHolder(view: View, private val context: Context, private val onSwipeListener: ((Boolean) -> Unit)?) : RecyclerView.ViewHolder(view) {
         val dayText: TextView = view.findViewById(R.id.dayText)
+        val lunarText: TextView = view.findViewById(R.id.lunarText)  // 农历日期文本
         val eventDot: View = view.findViewById(R.id.eventDot)//小圆点
+        val holidayMarker: TextView = view.findViewById(R.id.holidayMarker)//节假日标记
 
             val container: View = view.findViewById(R.id.dayContainer)      // 外层容器
             val border: View = view.findViewById(R.id.borderAnimView)       // 边框动画层
@@ -148,6 +153,33 @@ class CalendarAdapter(
             // 设置日期文字
             dayText.text = day.toString()
 
+            // 设置农历日期文字
+            if (isCurrentMonth) {
+                val calendar = Calendar.getInstance()
+                calendar.set(Calendar.YEAR, currentCalendar.get(Calendar.YEAR))
+                calendar.set(Calendar.MONTH, currentCalendar.get(Calendar.MONTH))
+                calendar.set(Calendar.DAY_OF_MONTH, day)
+                
+                val lunarDate = LunarCalendar.getLunarDate(calendar)
+                lunarText.text = lunarDate
+                
+                // 周末判断
+                val dayOfWeek = position % 7
+                
+                // 农历文本颜色与日期文本颜色保持一致，使用colors.xml中定义的颜色
+                lunarText.setTextColor(
+                    if (dayOfWeek == 5 || dayOfWeek == 6) {
+                        // 周末使用灰色
+                        ContextCompat.getColor(holder.itemView.context, R.color.gray_medium)
+                    } else {
+                        // 平日使用深色
+                        ContextCompat.getColor(holder.itemView.context, R.color.gray_dark)
+                    }
+                )
+            } else {
+                lunarText.text = ""
+            }
+
             // 今天标记
             val today = Calendar.getInstance()
             val isToday = isCurrentMonth &&
@@ -155,24 +187,51 @@ class CalendarAdapter(
                     today.get(Calendar.MONTH) == currentCalendar.get(Calendar.MONTH) &&
                     today.get(Calendar.DAY_OF_MONTH) == day
 
-            // 小圆点，只显示当前月份事件
-            eventDot.visibility = if (eventDays.contains(day) && isCurrentMonth) View.VISIBLE else View.GONE
+            // 小圆点，只显示当前月份任务
+            val hasTask = eventDays.contains(day) && isCurrentMonth
+            eventDot.visibility = if (hasTask) View.VISIBLE else View.GONE
+            
+            // 节假日标记，只显示当前月份
+            if (isCurrentMonth) {
+                // 构建完整日期字符串（YYYY-MM-DD）
+                val year = currentCalendar.get(Calendar.YEAR)
+                val month = currentCalendar.get(Calendar.MONTH) + 1
+                val dateStr = String.format("%04d-%02d-%02d", year, month, day)
+                
+                if (holidayWorkingDays.containsKey(dateStr)) {
+                    val isWorkingDay = holidayWorkingDays[dateStr] ?: false
+                    if (isWorkingDay) {
+                        // 调休日，显示红色的"班"
+                        holidayMarker.text = "班"
+                        holidayMarker.setTextColor(Color.parseColor("#F44336")) // 红色
+                    } else {
+                        // 节假日，显示蓝色的"休"
+                        holidayMarker.text = "休"
+                        holidayMarker.setTextColor(Color.parseColor("#2196F3")) // 蓝色
+                    }
+                    holidayMarker.visibility = View.VISIBLE
+                } else {
+                    holidayMarker.visibility = View.GONE
+                }
+            } else {
+                holidayMarker.visibility = View.GONE
+            }
 
             // 周末判断
             val dayOfWeek = position % 7
 
-            // 背景颜色
+            // 背景颜色，使用colors.xml中定义的颜色
             when {
-                isToday -> dayText.setBackgroundResource(R.drawable.bg_today_circle)               // 今天
-                dayOfWeek == 5 || dayOfWeek == 6 -> dayText.setBackgroundResource(R.drawable.bg_day_weekend) // 周末
-                else -> dayText.setBackgroundResource(R.drawable.bg_day_default)                  // 平日
+                isToday -> container.setBackgroundColor(ContextCompat.getColor(holder.itemView.context, R.color.today_bg))               // 今天
+                dayOfWeek == 5 || dayOfWeek == 6 -> container.setBackgroundColor(ContextCompat.getColor(holder.itemView.context, R.color.weekend_bg)) // 周末
+                else -> container.setBackgroundColor(ContextCompat.getColor(holder.itemView.context, R.color.background))                  // 平日
             }
 
-            // 文字颜色
+            // 文字颜色，使用colors.xml中定义的颜色
             dayText.setTextColor(
-                if (!isCurrentMonth) Color.parseColor("#CCCCCC")                 // 非本月淡色
-                else if (dayOfWeek == 5 || dayOfWeek == 6) Color.parseColor("#999999") // 周末
-                else Color.parseColor("#222222")                                 // 平日
+                if (!isCurrentMonth) ContextCompat.getColor(holder.itemView.context, R.color.text_disabled) // 非本月淡色
+                else if (dayOfWeek == 5 || dayOfWeek == 6) ContextCompat.getColor(holder.itemView.context, R.color.gray_medium) // 周末
+                else ContextCompat.getColor(holder.itemView.context, R.color.gray_dark) // 平日
             )
 
             // 点击事件，只允许本月日期被选中

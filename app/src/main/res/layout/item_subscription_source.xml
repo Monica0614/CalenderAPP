@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="8dp"
+    android:layout_marginTop="8dp"
+    android:layout_marginBottom="4dp"
+    android:foreground="?android:attr/selectableItemBackground"
+    app:cardCornerRadius="8dp"
+    app:cardElevation="2dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+        <!-- 日历颜色指示器 -->
+        <View
+            android:id="@+id/colorIndicator"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_marginEnd="8dp"
+            app:layout_constraintBottom_toBottomOf="@+id/sourceName"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/sourceName"
+            tools:background="@color/colorPrimary" />
+
+        <!-- 订阅源名称 -->
+        <TextView
+            android:id="@+id/sourceName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@android:color/black"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toStartOf="@+id/syncStatusIcon"
+            app:layout_constraintStart_toEndOf="@+id/colorIndicator"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="中国节假日" />
+
+        <!-- 订阅源类型 -->
+        <TextView
+            android:id="@+id/sourceType"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="@android:color/darker_gray"
+            android:textSize="12sp"
+            app:layout_constraintEnd_toEndOf="@+id/sourceName"
+            app:layout_constraintStart_toStartOf="@+id/sourceName"
+            app:layout_constraintTop_toBottomOf="@+id/sourceName"
+            tools:text="节假日" />
+
+        <!-- 订阅源URL -->
+        <TextView
+            android:id="@+id/sourceUrl"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@android:color/darker_gray"
+            android:textSize="12sp"
+            app:layout_constraintEnd_toEndOf="@+id/sourceName"
+            app:layout_constraintStart_toStartOf="@+id/sourceName"
+            app:layout_constraintTop_toBottomOf="@+id/sourceType"
+            tools:text="https://example.com/holidays.ics" />
+
+        <!-- 同步状态图标 -->
+        <ImageView
+            android:id="@+id/syncStatusIcon"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:src="@drawable/ic_sync" />
+
+        <!-- 事件数量 -->
+        <TextView
+            android:id="@+id/eventCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textColor="@android:color/darker_gray"
+            android:textSize="12sp"
+            app:layout_constraintStart_toStartOf="@+id/sourceName"
+            app:layout_constraintTop_toBottomOf="@+id/sourceUrl"
+            tools:text="24个事件" />
+
+        <!-- 最后同步时间 -->
+        <TextView
+            android:id="@+id/lastSyncTime"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:ellipsize="end"
+            android:gravity="end"
+            android:maxLines="1"
+            android:textColor="@android:color/darker_gray"
+            android:textSize="12sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/eventCount"
+            app:layout_constraintTop_toTopOf="@+id/eventCount"
+            tools:text="最后同步: 2023-12-25 10:30" />
+
+        <!-- 错误信息 -->
+        <TextView
+            android:id="@+id/errorMessage"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textColor="@color/design_default_color_error"
+            android:textSize="12sp"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/sourceName"
+            app:layout_constraintTop_toBottomOf="@+id/eventCount"
+            tools:text="同步失败: 网络连接超时"
+            tools:visibility="visible" />
+
+        <!-- 可见性开关 -->
+        <Switch
+            android:id="@+id/visibilitySwitch"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="显示"
+            android:textSize="12sp"
+            app:layout_constraintStart_toStartOf="@+id/sourceName"
+            app:layout_constraintTop_toBottomOf="@+id/errorMessage" />
+
+        <!-- 同步按钮 -->
+        <ImageButton
+            android:id="@+id/syncButton"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_marginEnd="8dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="同步"
+            android:src="@drawable/ic_sync"
+            app:layout_constraintBottom_toBottomOf="@+id/visibilitySwitch"
+            app:layout_constraintEnd_toStartOf="@+id/deleteButton"
+            app:layout_constraintTop_toTopOf="@+id/visibilitySwitch" />
+
+        <!-- 删除按钮 -->
+        <ImageButton
+            android:id="@+id/deleteButton"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="删除"
+            android:src="@drawable/ic_delete"
+            app:layout_constraintBottom_toBottomOf="@+id/visibilitySwitch"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/visibilitySwitch" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.cardview.widget.CardView>

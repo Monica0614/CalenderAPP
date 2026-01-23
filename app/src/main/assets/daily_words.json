@@ -1,0 +1,506 @@
+[
+  {
+    "word": "focus",
+    "phonetic": "/ˈfoʊkəs/",
+    "meaning": "专注",
+    "example": "Focus on what matters."
+  },
+  {
+    "word": "achieve",
+    "phonetic": "/əˈtʃiːv/",
+    "meaning": "实现",
+    "example": "You can achieve anything you set your mind to."
+  },
+  {
+    "word": "persist",
+    "phonetic": "/pərˈsɪst/",
+    "meaning": "坚持",
+    "example": "Persist until you succeed."
+  },
+  {
+    "word": "innovate",
+    "phonetic": "/ˈɪnəveɪt/",
+    "meaning": "创新",
+    "example": "Innovate and create something new."
+  },
+  {
+    "word": "balance",
+    "phonetic": "/ˈbæləns/",
+    "meaning": "平衡",
+    "example": "Find balance in work and life."
+  },
+  {
+    "word": "commit",
+    "phonetic": "/kəˈmɪt/",
+    "meaning": "承诺",
+    "example": "Commit to your goals."
+  },
+  {
+    "word": "adapt",
+    "phonetic": "/əˈdæpt/",
+    "meaning": "适应",
+    "example": "Adapt to changing circumstances."
+  },
+  {
+    "word": "excel",
+    "phonetic": "/ɪkˈsel/",
+    "meaning": "卓越",
+    "example": "Strive to excel in everything you do."
+  },
+  {
+    "word": "motivate",
+    "phonetic": "/ˈmoʊtɪveɪt/",
+    "meaning": "激励",
+    "example": "Motivate yourself and others."
+  },
+  {
+    "word": "progress",
+    "phonetic": "/ˈproʊɡres/",
+    "meaning": "进步",
+    "example": "Measure your progress regularly."
+  },
+  {
+    "word": "challenge",
+    "phonetic": "/ˈtʃælɪndʒ/",
+    "meaning": "挑战",
+    "example": "Embrace challenges as opportunities."
+  },
+  {
+    "word": "discipline",
+    "phonetic": "/ˈdɪsəplɪn/",
+    "meaning": "纪律",
+    "example": "Discipline is the bridge between goals and accomplishment."
+  },
+  {
+    "word": "effort",
+    "phonetic": "/ˈefərt/",
+    "meaning": "努力",
+    "example": "Put in consistent effort every day."
+  },
+  {
+    "word": "growth",
+    "phonetic": "/ɡroʊθ/",
+    "meaning": "成长",
+    "example": "Focus on personal growth."
+  },
+  {
+    "word": "habit",
+    "phonetic": "/ˈhæbɪt/",
+    "meaning": "习惯",
+    "example": "Build positive habits for success."
+  },
+  {
+    "word": "inspire",
+    "phonetic": "/ɪnˈspaɪər/",
+    "meaning": "鼓舞",
+    "example": "Inspire others with your actions."
+  },
+  {
+    "word": "journey",
+    "phonetic": "/ˈdʒɜːrni/",
+    "meaning": "旅程",
+    "example": "Enjoy the journey, not just the destination."
+  },
+  {
+    "word": "knowledge",
+    "phonetic": "/ˈnɑːlɪdʒ/",
+    "meaning": "知识",
+    "example": "Seek knowledge throughout your life."
+  },
+  {
+    "word": "learn",
+    "phonetic": "/lɜːrn/",
+    "meaning": "学习",
+    "example": "Learn something new every day."
+  },
+  {
+    "word": "mindset",
+    "phonetic": "/ˈmaɪndset/",
+    "meaning": "心态",
+    "example": "Develop a growth mindset."
+  },
+  {
+    "word": "opportunity",
+    "phonetic": "/ˌɑːpərˈtuːnəti/",
+    "meaning": "机会",
+    "example": "Seize every opportunity that comes your way."
+  },
+  {
+    "word": "patience",
+    "phonetic": "/ˈpeɪʃns/",
+    "meaning": "耐心",
+    "example": "Practice patience in all situations."
+  },
+  {
+    "word": "quality",
+    "phonetic": "/ˈkwɑːləti/",
+    "meaning": "质量",
+    "example": "Focus on quality over quantity."
+  },
+  {
+    "word": "reflect",
+    "phonetic": "/rɪˈflekt/",
+    "meaning": "反思",
+    "example": "Reflect on your experiences to learn and grow."
+  },
+  {
+    "word": "success",
+    "phonetic": "/səkˈses/",
+    "meaning": "成功",
+    "example": "Define your own version of success."
+  },
+  {
+    "word": "target",
+    "phonetic": "/ˈtɑːrɡɪt/",
+    "meaning": "目标",
+    "example": "Set clear targets for yourself."
+  },
+  {
+    "word": "understand",
+    "phonetic": "/ˌʌndərˈstænd/",
+    "meaning": "理解",
+    "example": "Seek to understand before being understood."
+  },
+  {
+    "word": "value",
+    "phonetic": "/ˈvæljuː/",
+    "meaning": "价值",
+    "example": "Know your values and live by them."
+  },
+  {
+    "word": "wisdom",
+    "phonetic": "/ˈwɪzdəm/",
+    "meaning": "智慧",
+    "example": "Wisdom comes from experience and reflection."
+  },
+  {
+    "word": "xenial",
+    "phonetic": "/ˈziːniəl/",
+    "meaning": "友好的",
+    "example": "Be xenial to people from different cultures."
+  },
+  {
+    "word": "yield",
+    "phonetic": "/jiːld/",
+    "meaning": "产出",
+    "example": "Yield positive results through consistent effort."
+  },
+  {
+    "word": "zeal",
+    "phonetic": "/ziːl/",
+    "meaning": "热情",
+    "example": "Approach your goals with zeal and enthusiasm."
+  },
+  {
+    "word": "action",
+    "phonetic": "/ˈækʃn/",
+    "meaning": "行动",
+    "example": "Take action towards your dreams."
+  },
+  {
+    "word": "belief",
+    "phonetic": "/bɪˈliːf/",
+    "meaning": "信念",
+    "example": "Believe in yourself and your abilities."
+  },
+  {
+    "word": "courage",
+    "phonetic": "/ˈkɜːrɪdʒ/",
+    "meaning": "勇气",
+    "example": "Have the courage to face your fears."
+  },
+  {
+    "word": "determination",
+    "phonetic": "/dɪˌtɜːrmɪˈneɪʃn/",
+    "meaning": "决心",
+    "example": "Show determination in pursuing your goals."
+  },
+  {
+    "word": "energy",
+    "phonetic": "/ˈenərdʒi/",
+    "meaning": "能量",
+    "example": "Channel your energy productively."
+  },
+  {
+    "word": "failure",
+    "phonetic": "/ˈfeɪljər/",
+    "meaning": "失败",
+    "example": "View failure as a learning opportunity."
+  },
+  {
+    "word": "grit",
+    "phonetic": "/ɡrɪt/",
+    "meaning": "毅力",
+    "example": "Develop grit to overcome obstacles."
+  },
+  {
+    "word": "honesty",
+    "phonetic": "/ˈɑːnəsti/",
+    "meaning": "诚实",
+    "example": "Practice honesty in all your dealings."
+  },
+  {
+    "word": "integrity",
+    "phonetic": "/ɪnˈteɡrəti/",
+    "meaning": "正直",
+    "example": "Act with integrity at all times."
+  },
+  {
+    "word": "justice",
+    "phonetic": "/ˈdʒʌstɪs/",
+    "meaning": "公正",
+    "example": "Seek justice for all."
+  },
+  {
+    "word": "kindness",
+    "phonetic": "/ˈkaɪndnəs/",
+    "meaning": "善良",
+    "example": "Show kindness to everyone you meet."
+  },
+  {
+    "word": "leadership",
+    "phonetic": "/ˈliːdərʃɪp/",
+    "meaning": "领导力",
+    "example": "Demonstrate leadership through your actions."
+  },
+  {
+    "word": "mentor",
+    "phonetic": "/ˈmentɔːr/",
+    "meaning": "导师",
+    "example": "Find a mentor to guide your growth."
+  },
+  {
+    "word": "nurture",
+    "phonetic": "/ˈnɜːrtʃər/",
+    "meaning": "培养",
+    "example": "Nurture your talents and abilities."
+  },
+  {
+    "word": "optimism",
+    "phonetic": "/ˈɑːptɪmɪzəm/",
+    "meaning": "乐观",
+    "example": "Maintain optimism in difficult times."
+  },
+  {
+    "word": "passion",
+    "phonetic": "/ˈpæʃn/",
+    "meaning": "激情",
+    "example": "Follow your passion with purpose."
+  },
+  {
+    "word": "quiet",
+    "phonetic": "/ˈkwaɪət/",
+    "meaning": "安静",
+    "example": "Find quiet time for reflection."
+  },
+  {
+    "word": "resilience",
+    "phonetic": "/rɪˈzɪliəns/",
+    "meaning": "韧性",
+    "example": "Build resilience to bounce back from setbacks."
+  },
+  {
+    "word": "strength",
+    "phonetic": "/streŋθ/",
+    "meaning": "力量",
+    "example": "Know your strengths and leverage them."
+  },
+  {
+    "word": "trust",
+    "phonetic": "/trʌst/",
+    "meaning": "信任",
+    "example": "Build trust through consistent actions."
+  },
+  {
+    "word": "understanding",
+    "phonetic": "/ˌʌndərˈstændɪŋ/",
+    "meaning": "理解",
+    "example": "Develop understanding of different perspectives."
+  },
+  {
+    "word": "vision",
+    "phonetic": "/ˈvɪʒn/",
+    "meaning": "愿景",
+    "example": "Create a clear vision for your future."
+  },
+  {
+    "word": "win",
+    "phonetic": "/wɪn/",
+    "meaning": "胜利",
+    "example": "Win through preparation and effort."
+  },
+  {
+    "word": "excellence",
+    "phonetic": "/ˈeksələns/",
+    "meaning": "卓越",
+    "example": "Strive for excellence in all you do."
+  },
+  {
+    "word": "yielding",
+    "phonetic": "/ˈjiːldɪŋ/",
+    "meaning": "产出",
+    "example": "Yielding positive results requires patience."
+  },
+  {
+    "word": "zealous",
+    "phonetic": "/ˈzeləs/",
+    "meaning": "热情的",
+    "example": "Be zealous in pursuing your dreams."
+  },
+  {
+    "word": "attitude",
+    "phonetic": "/ˈætɪtuːd/",
+    "meaning": "态度",
+    "example": "Maintain a positive attitude."
+  },
+  {
+    "word": "brave",
+    "phonetic": "/breɪv/",
+    "meaning": "勇敢",
+    "example": "Be brave in the face of adversity."
+  },
+  {
+    "word": "create",
+    "phonetic": "/kriˈeɪt/",
+    "meaning": "创造",
+    "example": "Create the life you want to live."
+  },
+  {
+    "word": "dream",
+    "phonetic": "/driːm/",
+    "meaning": "梦想",
+    "example": "Dream big and work hard."
+  },
+  {
+    "word": "empower",
+    "phonetic": "/ɪmˈpaʊər/",
+    "meaning": "赋能",
+    "example": "Empower yourself and others."
+  },
+  {
+    "word": "fearless",
+    "phonetic": "/ˈfɪrləs/",
+    "meaning": "无畏",
+    "example": "Be fearless in pursuing your goals."
+  },
+  {
+    "word": "grateful",
+    "phonetic": "/ˈɡreɪtfl/",
+    "meaning": "感恩",
+    "example": "Be grateful for what you have."
+  },
+  {
+    "word": "hope",
+    "phonetic": "/hoʊp/",
+    "meaning": "希望",
+    "example": "Never lose hope."
+  },
+  {
+    "word": "improve",
+    "phonetic": "/ɪmˈpruːv/",
+    "meaning": "改进",
+    "example": "Constantly seek to improve yourself."
+  },
+  {
+    "word": "joy",
+    "phonetic": "/dʒɔɪ/",
+    "meaning": "喜悦",
+    "example": "Find joy in the journey."
+  },
+  {
+    "word": "kind",
+    "phonetic": "/kaɪnd/",
+    "meaning": "善良",
+    "example": "Be kind to yourself and others."
+  },
+  {
+    "word": "love",
+    "phonetic": "/lʌv/",
+    "meaning": "爱",
+    "example": "Love what you do."
+  },
+  {
+    "word": "mindful",
+    "phonetic": "/ˈmaɪndfl/",
+    "meaning": "正念",
+    "example": "Be mindful of your thoughts and actions."
+  },
+  {
+    "word": "noble",
+    "phonetic": "/ˈnoʊbl/",
+    "meaning": "高尚",
+    "example": "Act with noble intentions."
+  },
+  {
+    "word": "observe",
+    "phonetic": "/əbˈzɜːrv/",
+    "meaning": "观察",
+    "example": "Observe carefully before acting."
+  },
+  {
+    "word": "peace",
+    "phonetic": "/piːs/",
+    "meaning": "和平",
+    "example": "Seek inner peace."
+  },
+  {
+    "word": "quality",
+    "phonetic": "/ˈkwɑːləti/",
+    "meaning": "质量",
+    "example": "Deliver quality in everything you do."
+  },
+  {
+    "word": "respect",
+    "phonetic": "/rɪˈspekt/",
+    "meaning": "尊重",
+    "example": "Respect others and their opinions."
+  },
+  {
+    "word": "sincere",
+    "phonetic": "/sɪnˈsɪr/",
+    "meaning": "真诚",
+    "example": "Be sincere in your interactions."
+  },
+  {
+    "word": "thankful",
+    "phonetic": "/ˈθæŋkfʊl/",
+    "meaning": "感激",
+    "example": "Be thankful for every opportunity."
+  },
+  {
+    "word": "understand",
+    "phonetic": "/ˌʌndərˈstænd/",
+    "meaning": "理解",
+    "example": "Seek to understand different viewpoints."
+  },
+  {
+    "word": "virtue",
+    "phonetic": "/ˈvɜːrtʃuː/",
+    "meaning": "美德",
+    "example": "Cultivate virtue in your character."
+  },
+  {
+    "word": "wise",
+    "phonetic": "/waɪz/",
+    "meaning": "智慧",
+    "example": "Make wise decisions."
+  },
+  {
+    "word": "xenodochial",
+    "phonetic": "/ˌzenəˈdoʊkiəl/",
+    "meaning": "好客的",
+    "example": "Be xenodochial to strangers."
+  },
+  {
+    "word": "yearn",
+    "phonetic": "/jɜːrn/",
+    "meaning": "渴望",
+    "example": "Yearn for continuous improvement."
+  },
+  {
+    "word": "zealously",
+    "phonetic": "/ˈzeləsli/",
+    "meaning": "热情地",
+    "example": "Pursue your goals zealously."
+  }
+]

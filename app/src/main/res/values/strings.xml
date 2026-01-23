@@ -1,3 +1,4 @@
 <resources>
-    <string name="app_name">CalendarAPP</string>
+    <string name="app_name">时记</string>
+    <string name="holiday_default">休</string>
 </resources>

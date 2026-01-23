@@ -1,0 +1,1 @@
+// CalendarEvent 类已移至 data 包中定义

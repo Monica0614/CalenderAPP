@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="8dp"
+    android:layout_marginTop="8dp"
+    android:layout_marginBottom="4dp"
+    android:foreground="?android:attr/selectableItemBackground"
+    app:cardCornerRadius="8dp"
+    app:cardElevation="2dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+        <!-- 日历颜色指示器 -->
+        <View
+            android:id="@+id/colorIndicator"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_marginEnd="8dp"
+            app:layout_constraintBottom_toBottomOf="@+id/sourceName"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/sourceName"
+            tools:background="@color/colorPrimary" />
+
+        <!-- 订阅源名称 -->
+        <TextView
+            android:id="@+id/sourceName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@android:color/black"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toStartOf="@+id/subscribeButton"
+            app:layout_constraintStart_toEndOf="@+id/colorIndicator"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="中国节假日" />
+
+        <!-- 订阅源类型 -->
+        <TextView
+            android:id="@+id/sourceType"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="@android:color/darker_gray"
+            android:textSize="12sp"
+            app:layout_constraintEnd_toEndOf="@+id/sourceName"
+            app:layout_constraintStart_toStartOf="@+id/sourceName"
+            app:layout_constraintTop_toBottomOf="@+id/sourceName"
+            tools:text="节假日" />
+
+        <!-- 订阅源描述 -->
+        <TextView
+            android:id="@+id/sourceDescription"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textColor="@android:color/darker_gray"
+            android:textSize="12sp"
+            app:layout_constraintEnd_toEndOf="@+id/sourceName"
+            app:layout_constraintStart_toStartOf="@+id/sourceName"
+            app:layout_constraintTop_toBottomOf="@+id/sourceType"
+            tools:text="中国法定节假日和调休安排" />
+
+        <!-- 订阅按钮 -->
+        <Button
+            android:id="@+id/subscribeButton"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="订阅"
+            android:textSize="12sp"
+            app:layout_constraintBottom_toBottomOf="@+id/sourceDescription"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/sourceName" />
+
+        <!-- 预览链接 -->
+        <TextView
+            android:id="@+id/previewUrl"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:autoLink="web"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/colorPrimary"
+            android:textSize="10sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/sourceName"
+            app:layout_constraintTop_toBottomOf="@+id/sourceDescription"
+            tools:text="预览: https://example.com/holidays.ics" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.cardview.widget.CardView>

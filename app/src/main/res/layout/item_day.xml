@@ -9,22 +9,43 @@
         android:id="@+id/dayContainer"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/background"
     android:clickable="true"
     android:focusable="true">
 
-    <!-- 日期文字 -->
-    <TextView
-        android:id="@+id/dayText"
+    <!-- 使用线性布局来垂直排列日期和农历文本 -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:gravity="center"
-        android:textColor="?attr/colorOnSurface"
-        android:textSize="16sp"
-        android:padding="8dp" />
+        android:orientation="vertical"
+        android:gravity="center">
+
+        <!-- 日期文字 -->
+        <TextView
+            android:id="@+id/dayText"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center|bottom"
+            android:textColor="?attr/colorOnSurface"
+            android:textSize="16sp"
+            android:paddingBottom="2dp" />
+
+        <!-- 农历日期文字 -->
+        <TextView
+            android:id="@+id/lunarText"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center|top"
+            android:textColor="?attr/colorOnSurface"
+            android:textSize="10sp"
+            android:paddingTop="2dp"
+            android:paddingBottom="4dp"
+            android:background="@null" />
+    </LinearLayout>
 
 
-        <!-- 小圆点（事件标记） -->
+        <!-- 小圆点（任务标记） -->
         <View
             android:id="@+id/eventDot"
             android:layout_width="8dp"
@@ -33,6 +54,19 @@
             android:layout_marginTop="4dp"
             android:layout_marginEnd="4dp"
             android:background="@drawable/dot_shape"
+            android:visibility="gone" />
+            
+        <!-- 节假日/调休日标记 -->
+        <TextView
+            android:id="@+id/holidayMarker"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end|top"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="4dp"
+            android:textSize="10sp"
+            android:text="@string/holiday_default"
+            android:textColor="@color/holiday_text_color"
             android:visibility="gone" />
 
 

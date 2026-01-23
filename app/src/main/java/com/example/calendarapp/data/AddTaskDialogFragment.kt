@@ -1,6 +1,7 @@
 package com.example.calendarapp.data
 
 import android.app.Dialog
+import android.app.TimePickerDialog
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -11,9 +12,11 @@ import com.example.calendarapp.R
 import com.example.calendarapp.Task
 import com.example.calendarapp.TaskType
 import com.example.calendarapp.TaskPriority
+import com.example.calendarapp.reminder.TaskReminderManager
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import android.widget.ArrayAdapter
+import java.util.*
 
 class AddTaskDialogFragment : DialogFragment() {
 
@@ -51,8 +54,24 @@ class AddTaskDialogFragment : DialogFragment() {
         val descEditText = view.findViewById<TextInputEditText>(R.id.descEditText)
         val typeSpinner = view.findViewById<AutoCompleteTextView>(R.id.typeSpinner)
         val prioritySpinner = view.findViewById<AutoCompleteTextView>(R.id.prioritySpinner)
+        val startTimeButton = view.findViewById<Button>(R.id.startTimeButton)
         val saveButton = view.findViewById<Button>(R.id.saveButton)
         val cancelButton = view.findViewById<Button>(R.id.cancelButton)
+        
+        // 提醒相关控件
+        val reminderSwitch = view.findViewById<Switch>(R.id.reminderSwitch)
+        val reminderOptionsLayout = view.findViewById<LinearLayout>(R.id.reminderOptionsLayout)
+        val reminderTimeSpinner = view.findViewById<AutoCompleteTextView>(R.id.reminderTimeSpinner)
+        val customReminderLayout = view.findViewById<LinearLayout>(R.id.customReminderLayout)
+        val customReminderTimeButton = view.findViewById<Button>(R.id.customReminderTimeButton)
+        
+        // 任务时间相关变量
+        var startTime = "09:00"  // 默认开始时间
+        
+        // 提醒相关变量
+        var hasReminder = false
+        var reminderMinutes = 0
+        var customReminderTime: String? = null
 
         // 初始化任务类型下拉菜单
         val taskTypes = TaskType.values().map {
@@ -82,8 +101,81 @@ class AddTaskDialogFragment : DialogFragment() {
         if (priorities.isNotEmpty()) {
             prioritySpinner.setText(priorities[1], false) // 默认选中"中"
         }
+        
+        // 初始化提醒时间下拉菜单
+        val reminderOptions = TaskReminderManager.REMINDER_OPTIONS.keys.toList()
+        val reminderAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_dropdown_item_1line, reminderOptions)
+        reminderTimeSpinner.setAdapter(reminderAdapter)
+        if (reminderOptions.isNotEmpty()) {
+            reminderTimeSpinner.setText(reminderOptions[0], false) // 默认选中"不提醒"
+        }
+        
+        // 提醒开关监听
+        reminderSwitch.setOnCheckedChangeListener { _, isChecked ->
+            hasReminder = isChecked
+            reminderOptionsLayout.visibility = if (isChecked) View.VISIBLE else View.GONE
+        }
+        
+        // 提醒时间选择监听
+        reminderTimeSpinner.setOnItemClickListener { _, _, position, _ ->
+            val selectedOption = reminderOptions[position]
+            reminderMinutes = TaskReminderManager.REMINDER_OPTIONS[selectedOption] ?: 0
+            
+            // 如果选择了"自定义时间"，显示自定义时间选择按钮
+            if (selectedOption == "自定义时间") {
+                customReminderLayout.visibility = View.VISIBLE
+            } else {
+                customReminderLayout.visibility = View.GONE
+                customReminderTime = null
+            }
+        }
+        
+        // 任务开始时间按钮点击监听
+        startTimeButton.setOnClickListener {
+            // 禁用按钮音效
+            startTimeButton.isSoundEffectsEnabled = false
+            
+            val calendar = Calendar.getInstance()
+            val hour = calendar.get(Calendar.HOUR_OF_DAY)
+            val minute = calendar.get(Calendar.MINUTE)
+            
+            TimePickerDialog(
+                requireContext(),
+                { _, selectedHour, selectedMinute ->
+                    startTime = String.format("%02d:%02d", selectedHour, selectedMinute)
+                    startTimeButton.text = startTime
+                },
+                hour,
+                minute,
+                true
+            ).show()
+        }
+        
+        // 自定义提醒时间按钮点击监听
+        customReminderTimeButton.setOnClickListener {
+            // 禁用按钮音效
+            customReminderTimeButton.isSoundEffectsEnabled = false
+            
+            val calendar = Calendar.getInstance()
+            val hour = calendar.get(Calendar.HOUR_OF_DAY)
+            val minute = calendar.get(Calendar.MINUTE)
+            
+            TimePickerDialog(
+                requireContext(),
+                { _, selectedHour, selectedMinute ->
+                    customReminderTime = String.format("%02d:%02d", selectedHour, selectedMinute)
+                    customReminderTimeButton.text = customReminderTime
+                },
+                hour,
+                minute,
+                true
+            ).show()
+        }
 
         saveButton.setOnClickListener {
+            // 禁用按钮音效
+            saveButton.isSoundEffectsEnabled = false
+            
             val title = titleEditText.text.toString().trim()
             if (title.isEmpty()) {
                 Toast.makeText(requireContext(), "标题不能为空", Toast.LENGTH_SHORT).show()
@@ -115,14 +207,30 @@ class AddTaskDialogFragment : DialogFragment() {
                 title = title,
                 description = if (description.isEmpty()) null else description,
                 type = selectedType,
-                priority = selectedPriority
+                priority = selectedPriority,
+                startTime = startTime,
+                hasReminder = hasReminder,
+                reminderMinutes = if (hasReminder) reminderMinutes else 0,
+                reminderTime = customReminderTime
             )
 
+            android.util.Log.d("AddTaskDialogFragment", "创建新任务: 标题=$title, 有提醒=$hasReminder, 提前分钟数=$reminderMinutes, 自定义时间=$customReminderTime")
             onTaskAdded?.invoke(newTask)  // 回调给 Activity 或 Fragment 处理
-            dismiss() // 关闭 Dialog
+            // 使用 postDelayed 确保 dismiss 在回调执行后调用
+            view.postDelayed({
+                try {
+                    dismiss()
+                } catch (e: Exception) {
+                    android.util.Log.e("AddTaskDialogFragment", "关闭对话框时出错", e)
+                }
+            }, 100)
         }
 
-        cancelButton.setOnClickListener { dismiss() }
+        cancelButton.setOnClickListener {
+            // 禁用按钮音效
+            cancelButton.isSoundEffectsEnabled = false
+            dismiss()
+        }
 
         return view
     }
